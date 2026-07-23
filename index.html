@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kakao Dondurma | El Yapımı Çikolata Lezzetleri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a0f0a;
+            color: #f5e6d3;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #2a1a10; }
+        ::-webkit-scrollbar-thumb { background: #6b3a2a; border-radius: 4px; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(26,15,10,.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139,90,60,.3);
+            padding: 14px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700;
+            color: #d4a574;
+        }
+        nav .logo span { color: #f5e6d3; }
+        nav ul { display: flex; gap: 28px; list-style: none; }
+        nav a {
+            color: #d4a574; text-decoration: none; font-weight: 500;
+            font-size: .95rem; transition: color .2s;
+        }
+        nav a:hover { color: #f5e6d3; }
+        .nav-cta {
+            background: #6b3a2a; color: #f5e6d3 !important;
+            padding: 8px 20px; border-radius: 50px;
+        }
+        .nav-cta:hover { background: #8b5a3c !important; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0f0a 0%, #3a2010 40%, #2a1508 100%);
+            position: relative; overflow: hidden;
+            padding: 120px 20px 60px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 20%, #6b3a2a40 0%, transparent 70%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 720px; }
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            color: #f5e6d3; line-height: 1.1; margin-bottom: 20px;
+        }
+        .hero h1 span { color: #d4a574; }
+        .hero p {
+            font-size: 1.15rem; color: #b8957a; margin-bottom: 36px;
+            line-height: 1.7;
+        }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 36px; border-radius: 50px; font-weight: 600;
+            font-size: 1rem; cursor: pointer; border: none; text-decoration: none;
+            transition: all .25s;
+        }
+        .btn-primary {
+            background: #d4a574; color: #1a0f0a;
+        }
+        .btn-primary:hover { background: #e8c39e; transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent; color: #d4a574;
+            border: 2px solid #d4a574;
+        }
+        .btn-outline:hover { background: #d4a57420; transform: translateY(-2px); }
+
+        /* FLOATING ICE CREAMS */
+        .floating {
+            position: absolute; font-size: 4rem; opacity: .12;
+            animation: float 8s ease-in-out infinite; pointer-events: none;
+        }
+        .floating:nth-child(1) { top: 12%; left: 6%; animation-delay: 0s; font-size: 5rem; }
+        .floating:nth-child(2) { top: 25%; right: 8%; animation-delay: 2s; font-size: 3.5rem; }
+        .floating:nth-child(3) { bottom: 20%; left: 10%; animation-delay: 4s; font-size: 4.5rem; }
+        .floating:nth-child(4) { bottom: 30%; right: 5%; animation-delay: 1s; font-size: 3rem; }
+        @keyframes float {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(8deg); }
+        }
+
+        /* SECTION */
+        section { padding: 80px 20px; }
+        .section-title {
+            text-align: center; font-size: clamp(2rem,4vw,3rem);
+            margin-bottom: 12px; color: #f5e6d3;
+        }
+        .section-sub {
+            text-align: center; color: #b8957a; max-width: 560px;
+            margin: 0 auto 50px; font-size: 1.05rem; line-height: 1.6;
+        }
+
+        /* FLAVORS */
+        .flavors { background: #20120a; }
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px; max-width: 1100px; margin: 0 auto;
+        }
+        .flavor-card {
+            background: #2a1a10; border-radius: 20px; padding: 32px 24px;
+            text-align: center; border: 1px solid #3a2a1a;
+            transition: all .3s; cursor: default;
+        }
+        .flavor-card:hover { border-color: #6b3a2a; transform: translateY(-6px); }
+        .flavor-card .emoji { font-size: 3.5rem; margin-bottom: 12px; }
+        .flavor-card h3 { color: #d4a574; margin-bottom: 6px; }
+        .flavor-card p { color: #b8957a; font-size: .9rem; }
+
+        /* BUILDER */
+        .builder {
+            background: linear-gradient(180deg, #20120a 0%, #1a0f0a 100%);
+        }
+        .builder-wrap {
+            display: flex; gap: 50px; align-items: flex-start;
+            max-width: 1100px; margin: 0 auto; flex-wrap: wrap;
+        }
+        .builder-preview {
+            flex: 1; min-width: 280px;
+            background: #2a1a10; border-radius: 24px;
+            padding: 36px; border: 1px solid #3a2a1a;
+            text-align: center; position: sticky; top: 100px;
+        }
+        .builder-preview .ice-cream-display {
+            font-size: 8rem; line-height: 1; margin-bottom: 8px;
+            display: block;
+        }
+        .builder-preview .toppings-display {
+            font-size: 2rem; margin: 4px 0; min-height: 2.4rem;
+        }
+        .builder-preview .name-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; color: #d4a574; margin-top: 12px;
+        }
+        .builder-preview .price-display {
+            font-size: 1.8rem; font-weight: 700; color: #f5e6d3;
+            margin-top: 8px;
+        }
+
+        .builder-controls { flex: 1.3; min-width: 300px; }
+        .control-group {
+            margin-bottom: 28px;
+        }
+        .control-group label {
+            display: block; font-weight: 600; margin-bottom: 10px;
+            color: #d4a574; font-size: 1.05rem;
+        }
+        .option-row {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .option-btn {
+            padding: 10px 18px; border-radius: 50px; border: 2px solid #3a2a1a;
+            background: transparent; color: #b8957a; cursor: pointer;
+            font-size: .9rem; transition: all .2s; font-weight: 500;
+        }
+        .option-btn:hover { border-color: #6b3a2a; color: #f5e6d3; }
+        .option-btn.active {
+            background: #6b3a2a; border-color: #d4a574; color: #f5e6d3;
+        }
+        .option-btn .emoji { margin-right: 4px; }
+
+        /* ORDER BTN */
+        .order-area { text-align: center; margin-top: 36px; }
+        .btn-order {
+            background: #d4a574; color: #1a0f0a; border: none;
+            padding: 16px 48px; border-radius: 50px; font-size: 1.1rem;
+            font-weight: 700; cursor: pointer; transition: all .25s;
+        }
+        .btn-order:hover { background: #e8c39e; transform: translateY(-2px); }
+
+        /* TESTIMONIALS */
+        .testimonials { background: #20120a; }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px; max-width: 1100px; margin: 0 auto;
+        }
+        .test-card {
+            background: #2a1a10; border-radius: 16px; padding: 28px;
+            border: 1px solid #3a2a1a;
+        }
+        .test-card .stars { color: #d4a574; font-size: 1.1rem; margin-bottom: 10px; }
+        .test-card p { color: #b8957a; font-size: .95rem; line-height: 1.6; margin-bottom: 12px; }
+        .test-card .author { font-weight: 600; color: #f5e6d3; font-size: .9rem; }
+
+        /* FOOTER */
+        footer {
+            text-align: center; padding: 40px 20px;
+            border-top: 1px solid #2a1a10; color: #6b5a4a;
+            font-size: .85rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            nav { padding: 12px 16px; }
+            nav ul { gap: 14px; }
+            nav ul li:nth-child(3) { display: none; }
+            .hero { padding: 100px 16px 40px; }
+            .builder-preview { position: static; }
+        }
+        @media (max-width: 480px) {
+            nav ul li:nth-child(2) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Kakao <span>Dondurma</span></div>
+        <ul>
+            <li><a href="#flavors">Lezzetler</a></li>
+            <li><a href="#builder">Kendin Yap</a></li>
+            <li><a href="#contact" class="nav-cta">Sipariş</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="floating">🍫</div>
+        <div class="floating">🍦</div>
+        <div class="floating">🍪</div>
+        <div class="floating">🍒</div>
+        <div class="hero-content">
+            <h1>Çikolatanın <span>Mutluluğu</span></h1>
+            <p>El yapımı, katkısız, gerçek çikolata ile hazırladığımız dondurmalarımızla tanışın.<br />Hayalinizdeki dondurmayı kendiniz oluşturun.</p>
+            <div class="hero-btns">
+                <a href="#builder" class="btn btn-primary">Kendi Dondurmanı Yap</a>
+                <a href="#flavors" class="btn btn-outline">Lezzetleri Keşfet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLAVORS -->
+    <section class="flavors" id="flavors">
+        <h2 class="section-title">🍫 Çikolata Lezzetlerimiz</h2>
+        <p class="section-sub">Her biri özenle seçilmiş kakao çeşitleriyle hazırlanan dondurmalarımız</p>
+        <div class="flavor-grid">
+            <div class="flavor-card">
+                <div class="emoji">🍫</div>
+                <h3>Belçika Bitter</h3>
+                <p>%72 kakao, yoğun ve derin çikolata tadı</p>
+            </div>
+            <div class="flavor-card">
+                <div class="emoji">🥛</div>
+                <h3>İsviçre Sütlü</h3>
+                <p>Kremamsı, pürüzsüz, klasik lezzet</p>
+            </div>
+            <div class="flavor-card">
+                <div class="emoji">🤍</div>
+                <h3>Beyaz Çikolata</h3>
+                <p>Vanilya ve kakao yağı ile tatlı bir kaçış</p>
+            </div>
+            <div class="flavor-card">
+                <div class="emoji">🌰</div>
+                <h3>Fındık & Çikolata</h3>
+                <p>Antep fıstığı ve belçika çikolatası uyumu</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUILDER -->
+    <section class="builder" id="builder">
+        <h2 class="section-title">🍦 Kendi Dondurmanı Yap</h2>
+        <p class="section-sub">Tabanı seç, üzerine eklemelerini yap, sana özel dondurman hazır!</p>
+
+        <div class="builder-wrap">
+            <!-- PREVIEW -->
+            <div class="builder-preview">
+                <span class="ice-cream-display" id="previewIce">🍫</span>
+                <div class="toppings-display" id="previewToppings"></div>
+                <div class="name-display" id="previewName">Belçika Bitter</div>
+                <div class="price-display" id="previewPrice">₺85</div>
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="builder-controls">
+
+                <!-- BASE -->
+                <div class="control-group">
+                    <label>Taban Lezzeti</label>
+                    <div class="option-row" id="baseOptions">
+                        <button class="option-btn active" data-base="bitter" data-price="85" data-emoji="🍫" data-name="Belçika Bitter">
+                            <span class="emoji">🍫</span> Belçika Bitter
+                        </button>
+                        <button class="option-btn" data-base="sutlu" data-price="75" data-emoji="🥛" data-name="İsviçre Sütlü">
+                            <span class="emoji">🥛</span> İsviçre Sütlü
+                        </button>
+                        <button class="option-btn" data-base="beyaz" data-price="80" data-emoji="🤍" data-name="Beyaz Çikolata">
+                            <span class="emoji">🤍</span> Beyaz Çikolata
+                        </button>
+                        <button class="option-btn" data-base="findik" data-price="90" data-emoji="🌰" data-name="Fındıklı Çikolata">
+                            <span class="emoji">🌰</span> Fındıklı Çikolata
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TOPPINGS -->
+                <div class="control-group">
+                    <label>Ekstra Malzemeler (<span id="toppingCount">0</span>)</label>
+                    <div class="option-row" id="toppingOptions">
+                        <button class="option-btn" data-topping="🍪 Kurabiye" data-price="10">🍪 Kurabiye</button>
+                        <button class="option-btn" data-topping="🥜 Fındık" data-price="8">🥜 Fındık</button>
+                        <button class="option-btn" data-topping="🍓 Çilek" data-price="12">🍓 Çilek</button>
+                        <button class="option-btn" data-topping="🍒 Vişne" data-price="10">🍒 Vişne</button>
+                        <button class="option-btn" data-topping="🧁 Marshmallow" data-price="10">🧁 Marshmallow</button>
+                        <button class="option-btn" data-topping="🍫 Çikolata Parça" data-price="8">🍫 Çikolata Parça</button>
+                    </div>
+                </div>
+
+                <!-- SAUCE -->
+                <div class="control-group">
+                    <label>Sos Seçimi</label>
+                    <div class="option-row" id="sauceOptions">
+                        <button class="option-btn active" data-sauce="Çikolata Sos" data-price="0">🍫 Çikolata Sos</button>
+                        <button class="option-btn" data-sauce="Karamel Sos" data-price="5">🍯 Karamel Sos</button>
+                        <button class="option-btn" data-sauce="Beyaz Çikolata Sos" data-price="5">🤍 Beyaz Çikolata Sos</button>
+                        <button class="option-btn" data-sauce="Sossuz" data-price="-5">— Sossuz</button>
+                    </div>
+                </div>
+
+                <div class="order-area">
+                    <button class="btn-order" id="orderBtn">🛒 Dondurmayı Sepete Ekle</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <h2 class="section-title">Müşteri Yorumları</h2>
+        <p class="section-sub">Çikolata severler ne diyor?</p>
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="stars">★★★★★</div>
+                <p>"Belçika bitter dondurma hayatımda yediğim en iyi çikolatalı dondurmaydı. Kesinlikle tavsiye ederim!"</p>
+                <div class="author">— Ayşe K.</div>
+            </div>
+            <div class="test-card">
+                <div class="stars">★★★★★</div>
+                <p>"Kendi dondurmu yapmak harika! Kurabiye ve çikolata sosuyla inanılmaz oldu."</p>
+                <div class="author">— Mehmet T.</div>
+            </div>
+            <div class="test-card">
+                <div class="stars">★★★★☆</div>
+                <p>"Beyaz çikolatalı dondurma vanilya sevenler için biçilmiş kaftan. Çok kremamsı."</p>
+                <div class="author">— Zeynep A.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Kakao Dondurma — Her hakkı saklıdır.</p>
+    </footer>
+
+    <script>
+        (function() {
+
+            // STATE
+            let base = {
+                id: 'bitter',
+                name: 'Belçika Bitter',
+                emoji: '🍫',
+                price: 85
+            };
+            let toppings = [];
+            let sauce = { name: 'Çikolata Sos', price: 0 };
+
+            const TO_EMOJI = {
+                '🍪': '🍪', '🥜': '🥜', '🍓': '🍓', '🍒': '🍒', '🧁': '🧁', '🍫': '🍫'
+            };
+
+            // DOM refs
+            const previewIce = document.getElementById('previewIce');
+            const previewToppings = document.getElementById('previewToppings');
+            const previewName = document.getElementById('previewName');
+            const previewPrice = document.getElementById('previewPrice');
+            const toppingCount = document.getElementById('toppingCount');
+            const orderBtn = document.getElementById('orderBtn');
+
+            // BASE buttons
+            document.querySelectorAll('#baseOptions .option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('#baseOptions .option-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    base = {
+                        id: this.dataset.base,
+                        name: this.dataset.name,
+                        emoji: this.dataset.emoji,
+                        price: parseInt(this.dataset.price)
+                    };
+                    updatePreview();
+                });
+            });
+
+            // TOPPING buttons
+            document.querySelectorAll('#toppingOptions .option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const label = this.dataset.topping;
+                    const price = parseInt(this.dataset.price);
+                    const emojiMatch = label.match(/(\p{Emoji})/u);
+                    const emoji = emojiMatch ? emojiMatch[1] : '🍫';
+                    const name = label.replace(/^\S+\s/, '');
+
+                    const idx = toppings.findIndex(t => t.name === name);
+                    if (idx !== -1) {
+                        toppings.splice(idx, 1);
+                        this.classList.remove('active');
+                    } else {
+                        toppings.push({ name, price, emoji });
+                        this.classList.add('active');
+                    }
+                    updatePreview();
+                });
+            });
+
+            // SAUCE buttons
+            document.querySelectorAll('#sauceOptions .option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('#sauceOptions .option-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    sauce = {
+                        name: this.dataset.sauce,
+                        price: parseInt(this.dataset.price)
+                    };
+                    updatePreview();
+                });
+            });
+
+            function updatePreview() {
+                // Ice cream emoji
+                previewIce.textContent = base.emoji;
+
+                // Toppings display
+                const topEmojis = toppings.map(t => t.emoji).join('');
+                previewToppings.textContent = topEmojis || '';
+
+                // Name
+                const topNames = toppings.map(t => t.name).join(' + ');
+                previewName.textContent = topNames ? `${base.name} + ${topNames}` : base.name;
+
+                // Price
+                const topTotal = toppings.reduce((s, t) => s + t.price, 0);
+                const total = base.price + topTotal + sauce.price;
+                previewPrice.textContent = `₺${total}`;
+
+                // Topping count
+                toppingCount.textContent = toppings.length;
+            }
+
+            // ORDER
+            orderBtn.addEventListener('click', function() {
+                const topNames = toppings.map(t => t.name).join(', ') || 'ekstra yok';
+                const msg = `🛒 Siparişiniz Alındı!\n\n` +
+                    `Taban: ${base.name} (₺${base.price})\n` +
+                    `Ekstra: ${topNames}\n` +
+                    `Sos: ${sauce.name}\n` +
+                    `Toplam: ${previewPrice.textContent}\n\n` +
+                    `En kısa sürede hazırlanıp size ulaşacak! 🍦`;
+                alert(msg);
+            });
+
+            updatePreview();
+        })();
+    </script>
+
+</body>
+</html>
